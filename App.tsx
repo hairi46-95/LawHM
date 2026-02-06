@@ -235,7 +235,7 @@ const LoginScreen: React.FC<{ onLogin: (role: Role, employeeId?: string) => void
           <p className="text-slate-400 mt-2 text-sm">Log masuk untuk memulakan sesi</p>
         </div>
 
-        <div className="flex mb-6 bg-slate-800 p-1 rounded-lg border border-slate-700">
+        <div className="flex mb-6 bg-slate-900 p-1 rounded-lg border border-slate-700">
           <button
             onClick={() => { setActiveTab('worker'); setError(''); }}
             className={`flex-1 py-2 rounded-md text-sm font-medium transition-all ${activeTab === 'worker' ? 'bg-slate-700 shadow text-amber-400' : 'text-slate-400 hover:text-slate-200'}`}
@@ -1310,7 +1310,13 @@ const AdminDashboard: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {leaves.sort((a,b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime()).map(req => (
-                  <Card key={req.id} className={`p-6 border-l-4 ${req.status === 'Pending' ? 'border-l-amber-500' : req.status === 'Lulus' ? 'border-l-emerald-500' : 'border-l-red-500'}`}>
+                  <Card key={req.id} className={`p-6 border-l-4 ${
+                    req.status === LeaveStatus.PENDING 
+                      ? 'border-l-amber-500' 
+                      : req.status === LeaveStatus.APPROVED 
+                        ? 'border-emerald-500 border-l-emerald-500' 
+                        : 'border-red-500 border-l-red-500'
+                  }`}>
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <h4 className="font-bold text-slate-200">{req.employeeName}</h4>
@@ -1554,11 +1560,11 @@ const AdminDashboard: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
           <Card className="w-full max-w-sm p-6 border border-amber-500/30">
             <h3 className="text-lg font-bold text-slate-100 mb-2">Pengesahan</h3>
             <p className="text-slate-400 mb-6">
-              Adakah anda pasti mahu <strong className={confirmLeaveAction.status === 'Lulus' ? 'text-emerald-400' : 'text-red-400'}>{confirmLeaveAction.status === 'Lulus' ? 'MELULUSKAN' : 'MENOLAK'}</strong> permohonan cuti untuk {confirmLeaveAction.employeeName}?
+              Adakah anda pasti mahu <strong className={confirmLeaveAction.status === LeaveStatus.APPROVED ? 'text-emerald-400' : 'text-red-400'}>{confirmLeaveAction.status === LeaveStatus.APPROVED ? 'MELULUSKAN' : 'MENOLAK'}</strong> permohonan cuti untuk {confirmLeaveAction.employeeName}?
             </p>
             <div className="flex gap-3">
               <Button variant="secondary" onClick={() => setConfirmLeaveAction(null)} className="flex-1">Batal</Button>
-              <Button onClick={executeLeaveAction} className={`flex-1 ${confirmLeaveAction.status === 'Lulus' ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-red-600 hover:bg-red-500'} text-white border-none shadow-none`}>
+              <Button onClick={executeLeaveAction} className={`flex-1 ${confirmLeaveAction.status === LeaveStatus.APPROVED ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-red-600 hover:bg-red-500'} text-white border-none shadow-none`}>
                 Sahkan
               </Button>
             </div>
