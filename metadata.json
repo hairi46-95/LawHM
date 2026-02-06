@@ -1,0 +1,7 @@
+{
+  "name": "LawHM",
+  "description": "Employee attendance system with Check-in/out, Salary calculation (RM40/day), and Admin Dashboard. Includes Leave management and data visualization.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
